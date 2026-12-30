@@ -1726,14 +1726,14 @@ async function api(action, data = {}) {
     case 'teacherData': return { ok: true, settings: ayar(null), students: [], report: {}, tests: [] };
     case 'studentReport': return { ok: true, report: G.aggregate(OM.LS.al('bp_' + OM.o.h, [])) [OM.o.ad] || null };
     case 'log': {
-      const c = {}; data.rows.forEach(x => { if (x[1] !== 'oneri') (c[x[0] + '|' + x[1]] = c[x[0] + '|' + x[1]] || []).push([x[2], x[3] ? 1 : 0, x[4] || '']); });
+      const c = {}; data.rows.forEach(x => { if (x[1] !== 'oneri') (c[x[0] + '|' + x[1]] = c[x[0] + '|' + x[1]] || []).push([x[2], x[3] ? 1 : 0, x[4] || '', x[5] || 0]); });
       OM.LS.koy('bp_' + OM.o.h, OM.LS.al('bp_' + OM.o.h, []).concat(data.rows.map(x => [Date.now(), OM.o.ad, x[0], x[1], x[2], !!x[3], x[4]])).slice(-1500));
       Object.keys(c).forEach(k => { const [b, par] = k.split('|'); OM.ekle({ g: 'bp', b: +b, par, cv: c[k] }); }); OM.yolla(); return { ok: true };
     }
   }
   return { ok: false };
 }
-function logAns(part, type, ok, tag) { if (!S.p || S.p.ctx !== 'ev') return; S.p.buf.push([S.p.id, part, type, ok ? 1 : 0, ok ? '' : (tag || 'islem')]); if (S.p.buf.length >= 6) flush(); }
+function logAns(part, type, ok, tag) { if (!S.p || S.p.ctx !== 'ev') return; const z = performance.now(), sn = logAns.z ? Math.min(999, Math.round((z - logAns.z) / 100) / 10) : 0; logAns.z = z; S.p.buf.push([S.p.id, part, type, ok ? 1 : 0, ok ? '' : (tag || 'islem'), sn]); if (S.p.buf.length >= 6) flush(); }
 function flush() { if (!S.p || !S.p.buf.length || !S.veli) return; const rows = S.p.buf; S.p.buf = []; api('log', { ad: S.veli.ad, kod: S.veli.kod, rows }); }
 window.addEventListener('pagehide', flush);
 

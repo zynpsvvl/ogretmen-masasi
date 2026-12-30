@@ -248,7 +248,7 @@ async function finish(why){const recs=G.players.map(P=>{const n=P.correct+P.wron
     return {tip:'oyun',tarih:new Date().toISOString(),ogrenci:P.name,yer:VERI.yer(),mod:(G.two?'İki oyuncu':'Tek oyuncu')+' · '+(KONU_GRUPLARI.find(x=>x.id===G.grup)||{ad:''}).ad,sure:G.dur,dogru:P.correct,yanlis:P.wrong,
       basari:n?Math.round(P.correct/n*100):0,yakit:P.fuel,kupa:cupOf(P.fuel),seri:P.best,acele:P.acele?'Evet':'',zorlandi:struggling(P)?'Evet':'',
       zayif:P.answers.some(a=>!a.ok)?KONULAR[k].ad:'',konular,yanlislar:P.answers.filter(a=>!a.ok).map(a=>a.id).join(', '),
-      _wrong:P.answers.filter(a=>!a.ok),_tum:P.answers.map(a=>[a.id,a.ok?1:0,a.given])};});
+      _wrong:P.answers.filter(a=>!a.ok),_tum:P.answers.map(a=>[a.id,a.ok?1:0,a.given,Math.round(a.ms/100)/10])};});
   recs.forEach(r=>oynadiEkle(r.ogrenci));recs.forEach((r,i)=>{const{_wrong,_tum,...send}=r;VERI.addHistory({...send,detay:_wrong});VERI.setBest(r.ogrenci,r.yakit);});
   let sent='yerel';try{for(const r of recs){const{_wrong,_tum,...send}=r;sent=await Promise.race([VERI.send({...send,detay:_tum}),sleep(4000).then(()=>'bekliyor')]);}}catch(e){sent='bekliyor';}
   showResult(why,recs,sent);netInfo();}
