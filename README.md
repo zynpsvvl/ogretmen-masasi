@@ -10,7 +10,7 @@ Sınıf oyunlarının sonuçlarını tek sayfada görmek için hazırladığım 
 
 ## Nasıl kullanılıyor
 
-1. E-postanızı yazıp gelen kodla giriyorsunuz. Şifre yok.
+1. E-postanızla üye olup kendinize bir şifre belirliyorsunuz.
 2. Sınıf listenizi yapıştırıyorsunuz.
 3. Çıkan linki sınıf grubunuza gönderiyorsunuz. Öğrenci adını seçip okul numarasını yazıyor ve oynuyor.
 
