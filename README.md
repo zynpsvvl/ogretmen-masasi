@@ -1,43 +1,31 @@
 # Öğretmen Masası
 
-Sınıf oyunlarının sonuçlarını tek sayfada topladığım öğretmen sayfası. Kendi sınıfım için yapmıştım, isteyen meslektaşlarım da kullanabilsin diye boş halini paylaşıyorum.
+Sınıf oyunlarının sonuçlarını tek sayfada görmek için hazırladığım ücretsiz öğretmen sayfası.
 
-Kurulum ve örnek sınıf: https://zynpsvvl.github.io/ogretmen-masasi/
+**Sayfa:** https://zynpsvvl.github.io/ogretmen-masasi/
+
+**Örnek sınıf:** https://zynpsvvl.github.io/ogretmen-masasi/ornek.html
 
 ![Sınıf çizelgesi](docs/sinif.png)
 
-## Ne işe yarıyor
+## Nasıl kullanılıyor
 
-- Sınıf çizelgesinde her öğrencinin hangi konuda ne kadar doğru yaptığı görünüyor.
-- Öğrenciye dokununca verdiği cevaplar ve en çok yanıldığı konu açılıyor.
-- Yanlışlarına göre kişiye özel çalışma kâğıdı hazırlıyor.
-- Tek sayfalık veli raporu çıkarıyor. İçinde konu durumu, evde yapılabilecek bir etkinlik ve sizin notunuz oluyor.
-- Ödev verdiğinizde kimin yaptığını gösteriyor.
+1. E-postanızı yazıp gelen kodla giriyorsunuz. Şifre yok.
+2. Sınıf listenizi yapıştırıyorsunuz.
+3. Çıkan linki sınıf grubunuza gönderiyorsunuz. Öğrenci adını seçip okul numarasını yazıyor ve oynuyor.
 
-Şu an Roketi Fırlat oyunuyla çalışıyor (kuvvet ve mıknatıs, 4. sınıf fen): https://zynpsvvl.github.io/roketi-firlat-ogretmen/
+Hangi öğrencinin hangi konuda zorlandığı çizelgede görünüyor. Yanlışlarına göre çalışma kâğıdı ve veli raporu da hazırlanabiliyor. Akıllı tahtada oyunları doğrudan masadan açabilirsiniz.
 
-## Kurulum
+Şu an iki oyun var: Roketi Fırlat (4. sınıf fen, kuvvet ve mıknatıs) ve Bölme Pastanesi (4. sınıf matematik, doğal sayılarla bölme).
 
-Bilgisayardan yapmanız gerekiyor. Kurulum sayfası adımları tek tek gösteriyor, kısaca şöyle:
-
-1. Google'da boş bir tablo açın.
-2. Tabloda Uzantılar menüsünden Apps Komut Dosyası'na girin.
-3. Kurulum sayfasındaki düğmeyle kodu kopyalayıp oraya yapıştırın. Kod bu depodaki `Kod.gs` dosyasıdır.
-4. Dağıt, Yeni dağıtım, Web uygulaması yolunu izleyin. Çalıştıran "Ben", erişimi olanlar "Herkes" olsun.
-5. Çıkan adresi kurulum sayfasına yapıştırın. Size öğrenci linkini ve kendi masanızın adresini verir.
-
-"Herkes" seçilmesinin nedeni, öğrencilerin oyunu Google hesabı olmadan oynayabilmesi. Aynı adresi başkası açarsa yalnızca kısa bir yazı görür. Sonuçlar sadece tablonun sahibine açılır.
+Sayfa şu an deneme aşamasında, yalnızca davet edilen öğretmenler girebiliyor.
 
 ## Öğrenci bilgileri
 
-Sınıf listesi ve sonuçlar bu depoda ya da bu sitede tutulmuyor. Hepsi sizin Google hesabınızdaki tabloda duruyor, ben de göremiyorum. Oyundaki isim listesinde soyadların yalnızca ilk harfi yazıyor. Öğrenci linkini açan kişi bu listeyi görebildiği için linki sınıf grubunuzun dışında paylaşmayın.
+Okul numarası, kısa ad (Ada Y. gibi) ve oyun sonuçları tutuluyor. Ayrıntılar [bu sayfada](https://zynpsvvl.github.io/ogretmen-masasi/gizlilik.html).
 
-Yapıştırdığınız kod yalnızca içine konduğu tabloya erişiyor, hesabınızdaki başka dosyalara bakmıyor.
+## Kullanım koşulları
 
-## Geri bildirim
+Sınıfınızda ücretsiz kullanabilirsiniz. Hazırlayanın adını korumanızı ve satmamanızı rica ediyorum. Ayrıntılar [LICENSE](LICENSE) dosyasında (CC BY-NC-SA 4.0).
 
-Takıldığınız bir adım ya da gördüğünüz bir hata olursa bu sayfadaki Issues bölümünden yazabilirsiniz.
-
-Sınıfınızda ücretsiz kullanabilirsiniz. Paylaşırken adımı korumanızı ve satmamanızı rica ediyorum. Ayrıntılar LICENSE dosyasında.
-
-Hazırlayan: Zeynep Şevval Bozdağ, sınıf öğretmeni
+Hazırlayan: Zeynep Şevval Bozdağ
