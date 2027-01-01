@@ -4,7 +4,7 @@
   const A = 'om_', LS = { al(k, d) { try { const v = localStorage.getItem(A + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, koy(k, v) { try { v === null ? localStorage.removeItem(A + k) : localStorage.setItem(A + k, JSON.stringify(v)); } catch (e) {} } };
   const cagir = async v => { const c = new AbortController(), z = setTimeout(() => c.abort(), 30000); try { const r = await fetch(MASA_API, { method: 'POST', body: JSON.stringify(v), signal: c.signal }); return await r.json(); } catch (e) { return { ok: false, hata: 'net' }; } finally { clearTimeout(z); } };
   const kimlik = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-  let yolda = null;
+  let yolda = null, tek = 0, dnm = 0;
   const OM = {
     LS, cagir,
     /* oturum: { s, sinif, tahta, th, l:[[h, ad]], h, ad, k, oyun } */
@@ -22,7 +22,8 @@
     ilerle(g, v) { const o = this.o; if (!o || o.tahta) return; const e = LS.al('iler', null), b = e && e.h === o.h ? e : { v: {} }; if (JSON.stringify(b.v[g]) !== JSON.stringify(v)) LS.koy('iler', { h: o.h, v: { ...b.v, [g]: v }, y: 1 }); },
     bekleyen() { return LS.al('q', []).length; },
     async gonder(kayit, ad) { if (!this.o) return 'yerel'; this.ekle(kayit, ad); return this.yolla(); },
-    yolla() { return yolda || (yolda = this._yolla().finally(() => { yolda = null; })); },
+    /* Sistem o an doluysa ya da internet takıldıysa kısa süre sonra kendisi yeniden dener. */
+    yolla() { return yolda || (yolda = this._yolla().then(s => { clearTimeout(tek); if (s === 'bekliyor' && navigator.onLine && dnm < 8) { dnm++; tek = setTimeout(() => this.yolla(), 4000 + Math.random() * 12000); } if (s === 'tamam') dnm = 0; return s; }).finally(() => { yolda = null; })); },
     async _yolla() {
       for (let i = 0; i < 20; i++) {
         const o = this.o, q = LS.al('q', []).filter(x => Date.now() - x.z < 21 * 864e5); LS.koy('q', q); if (!o) return 'tamam'; const il = LS.al('iler', null), ily = il && il.y && !o.tahta && il.h === o.h; if (!q.length && !ily) return 'tamam'; if (!navigator.onLine) return 'bekliyor';
