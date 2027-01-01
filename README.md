@@ -16,7 +16,7 @@ Sınıf oyunlarının sonuçlarını tek sayfada görmek için hazırladığım 
 
 Hangi öğrencinin hangi konuda zorlandığı çizelgede görünüyor. Yanlışlarına göre çalışma kâğıdı ve veli raporu da hazırlanabiliyor. Akıllı tahtada oyunları doğrudan masadan açabilirsiniz.
 
-Şu an iki oyun var: Roketi Fırlat (4. sınıf fen, kuvvet ve mıknatıs) ve Bölme Pastanesi (4. sınıf matematik, doğal sayılarla bölme).
+Şu an üç oyun var: Roketi Fırlat (4. sınıf fen, kuvvet ve mıknatıs), Bölme Pastanesi (4. sınıf matematik, doğal sayılarla bölme) ve Kesir Fırını (4. sınıf matematik, kesirler).
 
 Sayfa şu an deneme aşamasında, yalnızca davet edilen öğretmenler girebiliyor.
 
