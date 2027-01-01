@@ -18,15 +18,18 @@
       const r = await cagir({ is: 'ogr', s: o.s, h: x[0], th: o.th }); if (!r.ok) return null; v[x[0]] = r.k; LS.koy('ank', v); return { s: o.s, h: x[0], k: r.k };
     },
     ekle(kayit, ad) { const o = this.o; if (!o) return; const q = LS.al('q', []); q.push({ z: Date.now(), s: o.s, ad: ad || o.ad, h: o.h, yer: o.tahta ? 'Okul' : 'Ev', v: { id: kimlik(), t: Date.now(), ...kayit } }); LS.koy('q', q.slice(-300)); },
+    /* Yıldızlar gibi oyun ilerlemesi: bir sonraki sonuçla birlikte gider; sonuç yoksa tek başına gider. Başka cihazda da görünür. */
+    ilerle(g, v) { const o = this.o; if (!o || o.tahta) return; const e = LS.al('iler', null), b = e && e.h === o.h ? e : { v: {} }; if (JSON.stringify(b.v[g]) !== JSON.stringify(v)) LS.koy('iler', { h: o.h, v: { ...b.v, [g]: v }, y: 1 }); },
     bekleyen() { return LS.al('q', []).length; },
     async gonder(kayit, ad) { if (!this.o) return 'yerel'; this.ekle(kayit, ad); return this.yolla(); },
     yolla() { return yolda || (yolda = this._yolla().finally(() => { yolda = null; })); },
     async _yolla() {
       for (let i = 0; i < 20; i++) {
-        const o = this.o, q = LS.al('q', []).filter(x => Date.now() - x.z < 21 * 864e5); LS.koy('q', q); if (!q.length || !o) return 'tamam'; if (!navigator.onLine) return 'bekliyor';
-        const b = q.find(x => x.s === o.s && (o.tahta || x.h === o.h)); if (!b) return 'tamam';
+        const o = this.o, q = LS.al('q', []).filter(x => Date.now() - x.z < 21 * 864e5); LS.koy('q', q); if (!o) return 'tamam'; const il = LS.al('iler', null), ily = il && il.y && !o.tahta && il.h === o.h; if (!q.length && !ily) return 'tamam'; if (!navigator.onLine) return 'bekliyor';
+        const b = q.find(x => x.s === o.s && (o.tahta || x.h === o.h)) || (ily ? { s: o.s, ad: o.ad, yer: 'Ev' } : null); if (!b) return 'tamam';
         const g = q.filter(x => x.s === b.s && x.ad === b.ad && x.yer === b.yer).slice(0, 15), a = await this.anahtar(b.ad); if (!a) return 'bekliyor';
-        const r = await cagir({ is: 'yaz', ...a, yer: b.yer, l: g.map(x => x.v) });
+        const r = await cagir({ is: 'yaz', ...a, yer: b.yer, l: g.map(x => x.v), ...(ily ? { iler: il.v } : {}) });
+        if (r.ok && ily) { const e = LS.al('iler', null); if (e && JSON.stringify(e.v) === JSON.stringify(il.v)) LS.koy('iler', { ...e, y: 0 }); }
         if (!r.ok && r.hata !== 'ogr' && r.hata !== 'link') return 'bekliyor';
         const gid = new Set(g.map(x => x.v.id)); LS.koy('q', LS.al('q', []).filter(x => !gid.has(x.v.id)));
         if (!r.ok) { LS.koy('ank', null); return 'bekliyor'; }
