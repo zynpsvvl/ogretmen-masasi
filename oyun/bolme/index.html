@@ -1155,7 +1155,7 @@ var G = (function () {
         q.choices.map(function (c, j) { var wide = q.choices.some(function (x) { return x.v.length > 14; }); return '<span' + (q.long ? ' style="width:100%"' : wide ? ' style="width:48%"' : '') + '><b>' + L[j] + ')</b> ' + esc(c.v) + '</span>'; }).join('') + '</div>' +
         ((TYPES[q.type].op || TYPES[q.type].work) && q.type !== 'basamak' ? '<div class="is">İşlem alanı</div>' : '') + '</div>';
     });
-    h += '<p class="imza">Bölme Pastanesi · Hazırlayan: Zeynep Şevval Bozdağ</p>';
+    h += '<p class="imza">Bölme Pastanesi</p>';
     h += '<div style="page-break-before:always"></div><div class="top"><h1>Cevap anahtarı · ' + esc(ad) + '</h1><div class="sub">Öğretmen için</div></div><table><tr><th>Soru</th><th>Cevap</th><th>Konu</th><th>Çözüm</th></tr>';
     qs.forEach(function (q, i) {
       var k = 0; q.choices.forEach(function (c, j) { if (c.ok) k = j; });
@@ -1167,7 +1167,7 @@ var G = (function () {
         (fc.konular.length ? 'Zorlandığı konular: ' + fc.konular.join(', ') + '<br>' : '') +
         (fc.hatalar.length ? 'Sık yaptığı hatalar: ' + fc.hatalar.join(', ') : '') + '</p>';
     else h += '<p style="margin-top:14px">Henüz yeterli çalışma verisi yok; sorular açılmış derslerden dengeli seçildi.</p>';
-    h += '<p class="imza">Bölme Pastanesi · Hazırlayan: Zeynep Şevval Bozdağ</p>';
+    h += '<p class="imza">Bölme Pastanesi</p>';
     return h + '</body></html>';
   }
 
@@ -1747,7 +1747,7 @@ function home() {
     <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Mercan tenteli bir pastane; önünde Şef Ayla, kurabiye adam Kırıntı, Çırak Mert ve Nuri Usta">${ART.scene()}</svg>
     <div class="bubble" id="bubble" aria-live="polite"></div>${muteBtn()}
     <div class="doors">${OM.tahta ? `<button class="door pk" data-act="goOkul">${ICON.school}Derse başla</button>` : `<button class="door ch" data-act="goEv">${ICON.home}Derslere başla</button>`}<button class="door" data-act="masaya">Diğer oyunlar</button></div>
-    <div class="imza">${typeof ogretmenEtiket === 'function' ? ogretmenEtiket() : ''}Hazırlayan: Zeynep Şevval Bozdağ · <button data-act="about">Hakkında</button></div>
+    <div class="imza">${typeof ogretmenEtiket === 'function' ? ogretmenEtiket() : ''}<button data-act="about">Hakkında</button></div>
   </section>`);
   const hero = app.querySelector('.hero'), sc = ['#c33932', '#f6b378', '#5d8a3a', '#de775c', '#faeed9'];
   if (!reduce) for (let i = 0; i < 20; i++) { const s = document.createElement('i'); s.className = 'spr'; s.style.cssText = `left:${Math.random() * 100}%;background:${sc[i % 5]};animation-duration:${8 + Math.random() * 8}s;animation-delay:${-Math.random() * 14}s`; hero.append(s); }
@@ -1762,9 +1762,8 @@ ACT.about = () => {
   <main class="wrap"><section class="paper card about">
     <div class="ab-chars">${['ayla', 'kirinti', 'mert', 'nuri'].map(w => `<div>${ART.avatar(w, { still: true })}<span>${ART.NAMES[w]}</span></div>`).join('')}</div>
     <h2>Bölme Pastanesi</h2>
-    <p class="ab-imza">Hazırlayan: Zeynep Şevval Bozdağ</p>
+    
     <p>Bu uygulama, 4. sınıf öğrencilerinin doğal sayılarla bölme işlemini oyunla ve kendi hızlarında öğrenmeleri için hazırlandı. Şef Ayla, Kırıntı, Çırak Mert ve Nuri Usta ile 15 derslik, üç haftalık bir pastane macerası.</p>
-    <p>Fikir, ders akışı, etkinlikler, karakterler ve sınıfın ihtiyacına göre verilen bütün kararlar Zeynep Şevval Bozdağ'a aittir.</p>
     <p class="ab-kaz">Kazanımlar: M.4.1.5.1 – M.4.1.5.6 · Doğal sayılarla bölme işlemi</p>
   </section></main>`);
 };
@@ -2987,7 +2986,7 @@ function kurulum(step) {
     <p>4. sınıf bölme ünitesi için 15 derslik bir pastane macerası: canlı anlatım, birlikte çözme, etkinlikler, değerlendirme ve pasta yarışması.</p>
     <p>Başlamadan önce sınıfınızı birkaç adımda tanıtalım. Bilgileriniz yalnızca sizde kalır; uygulamayı hazırlayan kişiye ya da başka birine gönderilmez.</p>
     <div class="row" style="justify-content:center"><button class="pk big" data-act="kurGit" data-s="1">Kuruluma başla ›</button></div>
-    <p class="kur-imza">Hazırlayan: Zeynep Şevval Bozdağ · <button data-act="about">Hakkında</button></p></section></main>`);
+    <p class="kur-imza"><button data-act="about">Hakkında</button></p></section></main>`);
   if (step === 1) return kStep(1, `<h2>Sizi tanıyalım</h2>
     <label class="kf">Adınız<input id="kAd" maxlength="40" placeholder="Örneğin: Ayşe" value="${esc(K.ad)}"><small>Uygulamada "${esc(K.ad || 'Ayşe')} Öğretmen'in sınıfı" olarak görünür.</small></label>
     <label class="kf">Okul <i>(isteğe bağlı)</i><input id="kOkul" maxlength="60" value="${esc(K.okul)}"></label>
