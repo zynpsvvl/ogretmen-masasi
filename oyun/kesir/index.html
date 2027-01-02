@@ -14,7 +14,7 @@ button[disabled]{opacity:.35;cursor:default}h1,h2,p{margin:0}[hidden]{display:no
 .go{background:var(--clay);color:#fff}.go2{background:var(--teal);color:#fff}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-weight:700;line-height:1.1;margin:0 .15em}.fr i{font-style:normal;padding:0 .3em}.fr i:first-child{border-bottom:.09em solid}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+.st,.st *{-webkit-user-select:none;user-select:none}</style></head><body>
 <style>
 nav{display:flex;gap:6px;background:var(--tealD);padding:8px clamp(8px,1.5vw,20px);align-items:center;overflow-x:auto;color:#fff}
 nav strong{font-size:22px;line-height:1;margin-right:10px;flex:none}
@@ -1600,7 +1600,7 @@ const FN={std:'Standart',des:'Destek',yaz:'Yazısız',ile:'İleri'};let fk='std'
 const foy=()=>{$('#foyt').textContent=`${L+1}. ders föyü`;$('#foys').innerHTML=Object.entries(FN).map(([k,v])=>`<button data-fk="${k}" aria-pressed="${k==fk}">${v}</button>`).join('');const ad=`/kesir-firini/foy/${L+1}-${fk}.pdf`;$('#foyi').innerHTML=`<a class="ind" href="${ad}" download="Kesir Fırını ${L+1}. ders ${FN[fk].toLocaleLowerCase('tr')} föy.pdf">İndir (PDF)</a><a class="ind i2" href="/kesir-firini/foy/${L+1}-hepsi.pdf" download="Kesir Fırını ${L+1}. ders bütün föyler.pdf">Dördünü birden indir</a><a class="ind i2" href="/kesir-firini/foy/kesir-takimi.pdf" download="Kesir takımı.pdf">Kesir takımı</a>`;$('#foyp').innerHTML=[1,2].map(i=>`<img src="/kesir-firini/foy/${L+1}-${fk}-${i}.webp" alt="${L+1}. ders ${FN[fk]} föy, ${i==1?'ön':'arka'} yüz">`).join('')};
 $('#foyb').onclick=()=>{fk='std';foy();$('#foy').showModal()};$('#foyx').onclick=()=>$('#foy').close();$('#foys').onclick=e=>{const b=e.target.closest('[data-fk]');if(b){fk=b.dataset.fk;foy()}};
 $('#ytop').innerHTML=yumak(44);$('#ykedi').innerHTML=`<g transform="translate(500,280) scale(1.15)">${A.kedi}</g>`;$('#sus .sk').innerHTML=`<svg viewBox="-140 -95 285 310" aria-hidden="true">${A.kedi}</svg>`;
-if(izD)izle(izD);else{sesI();{const o=OM.o||{},d=OM.LS.al('durum',null)||{};if(OM.tahta){AYAR.cls=o.l.map(([no,ad])=>({no,ad}));AYAR.ac=o.ack||[1];SES.okul=true;SES.no=null}else{AYAR.cls=[{no:o.h,ad:o.ad||'',yaz:(d.yaz??o.yaz)?1:0}];AYAR.ac=d.ac?.kf||[1];odv[o.h]=(d.odev||[]).filter(x=>x.g=='kf');SES.okul=false;SES.no=o.h}ayS();sesS()}onu();}
+document.addEventListener('dragstart',e=>e.preventDefault());if(izD)izle(izD);else{sesI();{const o=OM.o||{},d=OM.LS.al('durum',null)||{};if(OM.tahta){AYAR.cls=o.l.map(([no,ad])=>({no,ad}));AYAR.ac=o.ack||[1];SES.okul=true;SES.no=null}else{AYAR.cls=[{no:o.h,ad:o.ad||'',yaz:(d.yaz??o.yaz)?1:0}];AYAR.ac=d.ac?.kf||[1];odv[o.h]=(d.odev||[]).filter(x=>x.g=='kf');SES.okul=false;SES.no=o.h}ayS();sesS()}onu();}
 
 }
 </script></body></html>
