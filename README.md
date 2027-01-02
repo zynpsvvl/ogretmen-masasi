@@ -28,4 +28,3 @@ Okul numarası, kısa ad (Ada Y. gibi) ve oyun sonuçları tutuluyor. Ayrıntıl
 
 Sınıfınızda ücretsiz kullanabilirsiniz. Hazırlayanın adını korumanızı ve satmamanızı rica ediyorum. Ayrıntılar [LICENSE](LICENSE) dosyasında (CC BY-NC-SA 4.0).
 
-Hazırlayan: Zeynep Şevval Bozdağ
